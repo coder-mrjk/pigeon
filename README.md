@@ -1,53 +1,51 @@
-# Pigeon
+<p align="center"><picture><source media="(max-width: 640px)" srcset="assets/banner-phone.svg"><img src="assets/banner.svg" width="100%" alt="PIGEON by KarthiX Labs. The first version, built with React in 2025."></picture></p>
 
-Pigeon is a premium chat experience built on React and Firebase. It offers real-time one-to-one and group messaging, rich onboarding, and guardrails that keep every conversation personal and tidy.
+<p align="center">
+  <img src="https://img.shields.io/badge/this_version-2025,_kept_as_it_was-475569?style=for-the-badge&labelColor=07265f" alt="this version: 2025, kept as it was">
+  <img src="https://img.shields.io/badge/new_PIGEON-online-0b6bd8?style=for-the-badge&labelColor=07265f" alt="new PIGEON: online">
+  <img src="https://img.shields.io/badge/licence-MIT-5a3dff?style=for-the-badge&labelColor=07265f" alt="licence: MIT">
+</p>
 
-## Live Demo
+**You are looking at the beginning.** This is the first PIGEON, a chat app from November 2025. It has been built new since then, and that one is the PIGEON people use today.
 
-- Production: https://pigeon-161212.web.app
+<p align="center">
+  <a href="https://ai-pigeon.web.app"><img src="assets/button-open.svg" height="48" alt="Open the new PIGEON"></a>
+</p>
 
-## Features
+## Then and now
 
-- **Dual-mode authentication**: Email/password accounts with password-visibility toggle plus one-click Google sign-in (`AuthForm.js`).
-- **Guided onboarding**: First-time users complete a profile with display name and mini bio before accessing chats (`ProfileSetup.js`).
-- **Personal and group chats**: Start direct chats via email lookup, create named groups, and jump back into any conversation instantly (`ChatList.js`).
-- **In-chat productivity**: Edit or delete the messages you send, lazy-load older history, and keep context with group member rosters (`ChatPage.js`).
-- **People-first context**: Tap “About Me” in direct chats or any member name in group views to open profile cards powered by Firestore (`ProfilePopup.js`).
-- **AI entry point**: A branded SASH AI surface sets the stage for future assistant-powered conversations (`ChatList.js`).
+| | First PIGEON | PIGEON today |
+|---|---|---|
+| Where | This repository | [ai-pigeon.web.app](https://ai-pigeon.web.app) |
+| Built with | React 19, Firebase | Flutter, Firebase |
+| Code | Open, MIT licence | Not public |
+| Status | Finished, no more updates | Online, gets updates |
 
-## Tech Stack
+## What the first one could do
 
-- React 19 + Create React App tooling
-- Firebase Authentication & Firestore (client SDK v12)
-- Firebase Hosting for production deployments
+- Sign in with email or Google
+- Chats for two, and groups with names
+- Change or delete your own messages
+- Profile cards with a name and a short text
+- A place for an AI helper that was planned but not built yet
 
-## Prerequisites
+## Run it yourself
 
-- Node.js 18+ and npm 9+ (developed with npm 11.6.3)
-- Firebase project with Authentication and Firestore enabled
-- Optional: Firebase CLI (`npm install -g firebase-tools`) for hosting deployments
+You need Node.js 18 or newer and a Firebase project of your own with Authentication and Firestore.
 
-## Local Setup
+```bash
+git clone https://github.com/coder-mrjk/pigeon.git
+cd pigeon
+npm install
+npm start
+```
 
-1. Clone the repository and switch into it.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm start
-   ```
-   Visit http://localhost:3000 and sign in or create an account.
-4. Run the production build or tests when needed:
-   ```bash
-   npm run build
-   npm test
-   ```
+Then open `http://localhost:3000`.
 
-## Environment Configuration
+<details>
+<summary>Connect your own Firebase project</summary>
 
-All Firebase configuration currently lives in `src/firebase/firebase-config.js`. If you spin up a new Firebase project, update the following values:
+Put the values of your project into `src/firebase/firebase-config.js`:
 
 ```js
 const firebaseConfig = {
@@ -67,40 +65,14 @@ Create Firestore collections used by the app:
 - `chats`: each doc stores `members`, `isGroupChat`, optional `name`, and metadata.
 - `chats/{chatId}/messages`: nested collection containing `text`, `uid`, `email`, `type`, timestamps, etc.
 
-## Available Scripts
+In Firebase, switch on signing in with email and with Google, and write rules so that people only reach their own profile and their own chats.
 
-| Command         | Description                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| `npm start`     | Runs the Create React App dev server with hot reload.                                      |
-| `npm test`      | Launches the Jest/React Testing Library runner in watch mode.                              |
-| `npm run build` | Produces an optimized production bundle in `build/` (used for Firebase Hosting deploys).   |
-| `npm run eject` | Copies CRA configs locally if you need to customize the build. Irreversible once invoked. |
+To put it online: `npm run build`, then `firebase deploy --only hosting` with your own project.
 
-## Deployment
+</details>
 
-1. Authenticate with Firebase CLI and select the `pigeon-161212` project (or another project you own):
-   ```bash
-   firebase login
-   firebase use <project-id>
-   ```
-2. Build the app locally: `npm run build`.
-3. Deploy to Firebase Hosting:
-   ```bash
-   firebase deploy --only hosting
-   ```
-4. Confirm the production app is live at https://pigeon-161212.web.app after each deployment.
+## About
 
-## Troubleshooting
+PIGEON is made by [KarthiX Labs](https://github.com/KarthixLabs), a student-founded technology startup in Tamil Nadu, India, founded by [Jai Karthick T.S](https://github.com/coder-mrjk).
 
-- **`npm run build` warnings**: ESLint currently flags unused Google auth helpers in `ChatList.js`. Remove the imports or use them to clear warnings.
-- **Auth errors**: Make sure Email/Password and Google providers are enabled inside Firebase Authentication.
-- **Firestore permission issues**: Update your security rules so authenticated users can read/write their own profile docs and member chats.
-- **Local cache**: If the intro modal shows repeatedly, clear `localStorage` entry `introDismissed` in your browser devtools.
-
-## License
-
-Distributed under the [MIT License](MIT License). © 2025 JAIKARTHICK.
-
-Enjoy building on Pigeon! Contributions and issue reports are welcome.
-
-# END OF README.MD
+The code of this first version is shared under the [MIT licence](MIT%20License). The name and logo of PIGEON are not part of that.
