@@ -75,4 +75,4 @@ To put it online: `npm run build`, then `firebase deploy --only hosting` with yo
 
 PIGEON is made by [KarthiX Labs](https://github.com/KarthixLabs), a student-founded technology startup in Tamil Nadu, India, founded by [Jai Karthick T.S](https://github.com/coder-mrjk).
 
-The code of this first version is shared under the [MIT licence](MIT%20License). The name and logo of PIGEON are not part of that.
+The code of this first version is shared under the [MIT licence](LICENSE). The name and logo of PIGEON are not part of that.
